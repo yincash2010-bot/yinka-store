@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Login - Yinka Store</title>
+  
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+      text-align: center;
+    }
+    
+    .box {
+      background: white;
+      width: 300px;
+      margin: 100px auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px gray;
+    }
+    
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px;
+    }
+    
+    button {
+      padding: 10px 20px;
+      background: black;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+  
+  <script>
+    function signup() {
+      let user = document.getElementById("user").value;
+      let pass = document.getElementById("pass").value;
+      
+      localStorage.setItem("user", user);
+      localStorage.setItem("pass", pass);
+      
+      alert("Signup successful");
+    }
+    
+    function login() {
+      
+      let user = document.getElementById("user").value;
+      let pass = document.getElementById("pass").value;
+      
+      if (user == localStorage.getItem("user") && pass == localStorage.getItem("pass")) {
+        window.location = "index.html";
+      } else {
+        alert("Wrong login");
+      }
+      
+    }
+  </script>
+  
+</head>
+
+<body>
+  
+  <div class="box">
+    
+    <h2>Yinka Store</h2>
+    
+    <input id="user" placeholder="Username">
+    
+    <input id="pass" type="password" placeholder="Password">
+    
+    <br>
+    
+    <button onclick="signup()">Sign Up</button>
+    
+    <button onclick="login()">Login</button>
+    
+  </div>
+  
+</body>
+
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Yinka Clothing Store</title>
+  
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f4f4;
+      text-align: center;
+    }
+    
+    header {
+      background: black;
+      color: white;
+      padding: 20px;
+      font-size: 28px;
+    }
+    
+    #search {
+      padding: 10px;
+      width: 60%;
+      margin: 20px;
+      font-size: 16px;
+    }
+    
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    
+    .card {
+      background: white;
+      width: 230px;
+      margin: 15px;
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    }
+    
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    
+    .price {
+      color: green;
+      font-size: 18px;
+    }
+    
+    button {
+      background: black;
+      color: white;
+      border: none;
+      padding: 10px;
+      margin-top: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    
+    button:hover {
+      background: #444;
+    }
+    
+    .cartbtn {
+      background: green;
+      margin: 20px;
+    }
+    
+    footer {
+      background: black;
+      color: white;
+      padding: 15px;
+      margin-top: 40px;
+    }
+  </style>
+  
+  <script>
+    let cart = [];
+    
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(name + " added to cart");
+    }
+    
+    function searchProduct() {
+      let input = document.getElementById("search").value.toLowerCase();
+      let cards = document.getElementsByClassName("card");
+      
+      for (let i = 0; i < cards.length; i++) {
+        let title = cards[i].innerText.toLowerCase();
+        cards[i].style.display = title.includes(input) ? "block" : "none";
+      }
+    }
+  </script>
+  
+</head>
+
+<body>
+  
+  <header>
+    <div style="background:#131921;color:white;padding:15px">
+  
+  <span style="font-size:22px;font-weight:bold">
+    Yinka Store
+  </span>
+  
+  <span style="margin-left:30px">
+    <a href="index.html" style="color:white">Home</a>
+  </span>
+  
+  <span style="margin-left:20px">
+    <a href="cart.html" style="color:white">Cart</a>
+  </span>
+  
+  <span style="margin-left:20px">
+    <a href="tracking.html" style="color:white">Track Order</a>
+  </span>
+  
+  <span style="margin-left:20px">
+    <a href="login.html" style="color:white">Login</a>
+  </span>
+  
+</div>
+  </header>
+  
+  <input type="text" id="search" onkeyup="searchProduct()" placeholder="Search products...">
+  
+  <br>
+  
+  <a href="cart.html">
+    <button class="cartbtn">View Cart 🛒</button>
+  </a>
+  
+  <div class="container">
+    
+    <div class="card">
+      <img src="https://images.pexels.com/photos/428338/pexels-photo-428338.jpeg">
+      <h3>T-Shirt</h3>
+      <p class="price">$15</p>
+      <button onclick="addToCart('T-Shirt',15)">Add to Cart</button>
+    </div>
+    
+    <div class="card">
+      <img src="https://images.pexels.com/photos/6311392/pexels-photo-6311392.jpeg">
+      <h3>Hoodie</h3>
+      <p class="price">$35</p>
+      <button onclick="addToCart('Hoodie',35)">Add to Cart</button>
+    </div>
+    
+    <div class="card">
+      <img src="https://images.pexels.com/photos/7691082/pexels-photo-7691082.jpeg">
+      <h3>Sweater</h3>
+      <p class="price">$30</p>
+      <button onclick="addToCart('Sweater',30)">Add to Cart</button>
+    </div>
+    Free to reach out
+    <div class="card">
+      <img src="https://images.pexels.com/photos/1124465/pexels-photo-1124465.jpeg">
+      <h3>Jacket</h3>
+      <p class="price">$50</p>
+      <button onclick="addToCart('Jacket',50)">Add to Cart</button>
+    </div>
+    reliable and easy to get comfort. It's good. It gives comfort and we are always available if you want.
+  </div>
+  <body>
+    <body>
+
+    <h1>Welcome to Yinka Business</h1>
+    <p>We sell quality products at affordable prices.</p>
+
+    <h2>Our Services</h2>
+    <ul>
+        <li>Clothing</li>
+        <li>Shoes</li>
+        <li>Accessories</li>
+    </ul>
+
+    <h2>Contact Us</h2>
+    <p>Phone: +220 4104820</p>
+
+</body>
+
+  </body>
+  <body>
+    <p>Our product is reliable and give you comfort. It's comfort and we are always available if you want to pruchase</p>
+    <h3>feel free to reach out</h3>
+  </body>
+  <footer>
+    Call or WhatsApp: 4104820
+  </footer>
+  
+</body>
+
+</html>

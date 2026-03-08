@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Order Tracking</title>
+  
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+    }
+    
+    .box {
+      margin-top: 100px;
+    }
+    
+    input {
+      padding: 10px;
+    }
+    
+    button {
+      padding: 10px;
+      background: black;
+      color: white;
+      border: none;
+    }
+  </style>
+  
+  <script>
+    function track() {
+      
+      let id = document.getElementById("orderid").value;
+      
+      alert("Order " + id + " is being prepared for delivery");
+      
+    }
+  </script>
+  
+</head>
+
+<body>
+  
+  <div class="box">
+    
+    <h1>Track Your Order</h1>
+    
+    <input id="orderid" placeholder="Enter Order ID">
+    
+    <button onclick="track()">Track</button>
+    
+  </div>
+  
+</body>
+
+</html>
